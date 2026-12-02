@@ -786,21 +786,6 @@ body[data-turn="blue"] .scoreboard > .team.blue{
 <div class="overlay" id="hostOverlay"><div class="modal"><div class="modal-head"><h2>إعدادات المسابقة</h2><button class="close" data-close="hostOverlay">×</button></div><div class="host-intro"><div><span class="host-kicker">مركز التحكم • مؤسسة إحياء</span><h3>إعدادات الجولة</h3><p>تحكم في أسماء الفريقين والثيم والمؤثرات ونمط المواجهة.</p></div><div class="host-intro-mark">⚙</div></div><div class="formrow"><div class="field"><label>اسم الفريق الأحمر</label><input id="editRed" value="الفريق الأحمر"></div><div class="field"><label>اسم الفريق الأزرق</label><input id="editBlue" value="الفريق الأزرق"></div></div><div class="host-settings-grid"><div class="field theme-control"><label for="themeSelect">ثيم المسابقة</label><select id="themeSelect"><option value="green">الأخضر التراثي</option><option value="blue">الأزرق الملكي</option><option value="red">الأحمر العنابي</option><option value="yellow">الذهبي المشرق</option></select></div><div class="field"><label for="modeSelect">نمط اللعب</label><select id="modeSelect"><option value="classic">المسابقة الكلاسيكية</option><option value="duel">مواجهة أوفلاين 1 ضد 1 • 25 سؤالًا</option></select></div><div class="field"><label>المؤثرات الصوتية</label><label class="sound-toggle"><input id="soundToggle" type="checkbox"> مؤثرات قصيرة فقط — بدون موسيقى</label></div><div class="field"><label>الأحداث العشوائية</label><label class="sound-toggle"><input id="eventsToggle" type="checkbox"> تفعيل أحداث المفاجأة</label></div><div class="field"><label>وقت كل سؤال في المواجهة</label><div class="sound-toggle">⏱️ 50 ثانية لكل فريق في كل سؤال — 25 سؤالًا إجمالًا</div></div></div><div class="actions"><button class="secondary" id="testDuelBtn">🧪 تجربة 1 ضد 1 بدون نقاط</button><button class="secondary" id="backToStartBtn">⌂ قائمة البداية</button><button class="primary" id="saveSettings">حفظ الإعدادات</button><button class="gold" id="newGame">بدء مسابقة جديدة</button></div><p class="hint">تُحفظ إعدادات المسابقة على هذا الجهاز. الأسئلة الموجودة في لوحة اللعب تبقى كما هي.</p></div></div><div class="draw-stage" id="drawStage"><div class="draw-card"><div class="draw-emblem" id="drawEmblem">؟</div><h2 class="draw-title">قرعة البداية</h2><p class="draw-sub" id="drawSub">يتم اختيار الفريق الذي سيبدأ المسابقة...</p><div class="draw-result" id="drawResult">استعدوا!</div><div class="draw-track" id="drawTrack"><span></span></div><button class="primary draw-close" id="drawClose" style="display:none">متابعة</button></div></div><div class="power-reveal" id="powerReveal" aria-live="assertive"><div class="power-reveal-backdrop"></div><div class="power-reveal-card"><div class="power-reveal-orbit"></div><div class="power-reveal-icon" id="powerRevealIcon">✦</div><div class="power-reveal-kicker">POWER UP ACTIVATED</div><h2 id="powerRevealTitle">تم تفعيل المساعدة</h2><p id="powerRevealTeam"></p><div class="power-reveal-line"></div></div></div><div class="toast" id="toast"></div><div class="winner-overlay" id="winnerOverlay" role="dialog" aria-modal="true" aria-labelledby="winnerTitle"><div class="winner-rays"></div><div class="winner-confetti" id="winnerConfetti"></div><div class="winner-card" id="winnerCard"><div class="winner-crown">👑</div><div class="winner-kicker">مؤسسة إحياء • جيل على خطى السابقين</div><h2 class="winner-title" id="winnerTitle">بطل المسابقة</h2><div class="winner-name" id="winnerName"></div><div class="winner-score" id="winnerScore"></div><p class="winner-sub" id="winnerSub">أداء رائع.. تستحقون التتويج!</p><div class="winner-actions"><button class="primary" id="winnerClose">عرض النتيجة</button><button class="gold" id="winnerNewGame">🏆 مسابقة جديدة</button></div></div></div>
 <script>
 const ORIGINAL_DEFAULT=[
- {name:"التوحيد والعقيدة",questions:[
-  {v:100,q:"ما هو نص الحديث الذي يحذر من الحلف بغير الله؟",a:"من حلف بغير الله فقد كفر أو أشرك.",time:30},
-  {v:200,q:"هل يجوز الحلف بالمخلوقات مثل النبي أو الكعبة؟",a:"لا، لا يجوز الحلف بمخلوق.",time:30},
-  {v:300,q:"ما حكم الحلف بغير الله إذا حلف به الإنسان دون قصد تعظيم المخلوق؟",a:"شرك أصغر، وليس مخرجًا من ملة الإسلام.",time:30},
-  {v:400,q:"بمن يكون الحلف الصحيح؟",a:"بالله، أو بأسمائه، أو بصفاته سبحانه وتعالى.",time:30},
-  {v:500,q:"أيهما أعظم ذنبًا: الشرك الأكبر أم الشرك الأصغر؟",a:"الشرك الأكبر أعظم، والشرك الأصغر يأتي بعده وهو من كبائر الذنوب.",time:30},
-  {v:100,q:"ما هو قول الإنسان الذي يُعتبر من الشرك الأصغر في الأقوال كما ورد في الدرس؟",a:"قول: ما شاء الله وشئت.",time:30},
-  {v:200,q:"ماذا يُسمى الشرك الذي يكون في هيئة العمل مثل الرياء؟",a:"الشرك الأصغر.",time:30}
- ]},
- {name:"القرآن الكريم",questions:[
-  {v:100,q:"ما السورة التي ورد أنها تعدل ثلث القرآن؟",a:"سورة الإخلاص.",time:30},
-  {v:200,q:"في أي جانب تعدل سورة الإخلاص ثلث القرآن؟",a:"في الأجر والفضل، كما ورد في الحديث.",time:30},
-  {v:300,q:"ما الموضوع الأعظم الذي تتناوله سورة الإخلاص؟",a:"توحيد الله تعالى وإخلاص العبادة له وبيان صفاته.",time:30},
-  {v:400,q:"أحد أقسام موضوعات القرآن يتناول الأمر والنهي، ويتناول كذلك ماذا؟",a:"الثواب والعقاب.",time:30}
- ]},
  {name:"حسن الخلق",questions:[
   {v:100,q:"ما هو نص الحديث الذي يحث على حسن الخلق؟",a:"أكمل المؤمنين إيمانًا أحسنهم خلقًا.",time:30},
   {v:200,q:"ما هي الآية الكريمة التي تدل على عظم خُلُق النبي صلى الله عليه وسلم؟",a:"وَإِنَّكَ لَعَلَى خُلُقٍ عَظِيمٍ.",time:30},
@@ -810,9 +795,23 @@ const ORIGINAL_DEFAULT=[
   {v:100,q:"اذكر اثنين من الأمور التي بها حسن الخلق مع الناس.",a:"كف الأذى عنهم والإحسان إليهم، أو الصبر على أذاهم والبذل والعطاء إليهم.",time:30},
   {v:200,q:"من هو الشخص الذي يُعد من أكمل المؤمنين إيمانًا حقًا؟",a:"من جمع بين الإحسان مع الله والإحسان مع الناس.",time:30}
  ]},
- {name:"الحديث والسيرة النبوية",questions:[
-  {v:100,q:"من الصحابي الذي أنكر على رجل حلف بالكعبة؟",a:"عبد الله بن عمر رضي الله عنهما.",time:30},
-  {v:200,q:"من الصحابي الذي سمعه النبي ﷺ يقول: لا حول ولا قوة إلا بالله؟",a:"أبو موسى الأشعري رضي الله عنه.",time:30}
+ {name:"التوحيد والعقيدة",questions:[
+  {v:100,q:"ما هو نص الحديث الذي يحذر من الحلف بغير الله؟",a:"من حلف بغير الله فقد كفر أو أشرك.",time:30},
+  {v:200,q:"هل يجوز الحلف بالمخلوقات مثل النبي أو الكعبة؟",a:"لا، لا يجوز الحلف بمخلوق.",time:30},
+  {v:300,q:"ما حكم الحلف بغير الله إذا حلف به الإنسان دون قصد تعظيم المخلوق؟",a:"شرك أصغر، وليس مخرجًا من ملة الإسلام.",time:30},
+  {v:400,q:"بمن يكون الحلف الصحيح؟",a:"بالله، أو بأسمائه، أو بصفاته سبحانه وتعالى.",time:30},
+  {v:500,q:"أيهما أعظم ذنبًا: الشرك الأكبر أم الشرك الأصغر؟",a:"الشرك الأكبر أعظم، والشرك الأصغر يأتي بعده وهو من كبائر الذنوب.",time:30},
+  {v:100,q:"ما هو قول الإنسان الذي يُعتبر من الشرك الأصغر في الأقوال كما ورد في الدرس؟",a:"قول: ما شاء الله وشئت.",time:30},
+  {v:200,q:"ماذا يُسمى الشرك الذي يكون في هيئة العمل مثل الرياء؟",a:"الشرك الأصغر.",time:30}
+ ]},
+ {name:"القرآن والأذكار",questions:[
+  {v:100,q:"ما السورة التي سمعها الرجل تُردَّد وتَعْدِل ثلث القرآن؟",a:"سورة الإخلاص.",time:30},
+  {v:200,q:"في أي شيء تَعْدِل سورة الإخلاص ثلث القرآن؟",a:"في الجزاء والأجر.",time:30},
+  {v:300,q:"ما الموضوع الذي تتحدث عنه سورة الإخلاص وتأخذ به ثلث القرآن؟",a:"التوحيد والإخلاص.",time:30},
+  {v:400,q:"مَن الصحابي الذي سمعه النبي ﷺ يقول: لا حول ولا قوة إلا بالله؟",a:"أبو موسى الأشعري رضي الله عنه.",time:30},
+  {v:500,q:"ماذا نقول عند نزول المصيبة؟",a:"إنا لله وإنا إليه راجعون.",time:30},
+  {v:100,q:"ما معنى كلمة الحَوْل في «لا حول ولا قوة إلا بالله»؟",a:"التحوّل من حال إلى حال.",time:30},
+  {v:200,q:"الباقيات الصالحات هي: الله أكبر، ولا إله إلا الله، وسبحان الله، ولا حول ولا قوة إلا بالله، و.....",a:"الحمد لله.",time:30}
  ]}
 ];
 const CLASSIC_QUESTIONS=ORIGINAL_DEFAULT.flatMap(c=>c.questions);
