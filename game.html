@@ -785,29 +785,37 @@ body[data-turn="blue"] .scoreboard > .team.blue{
 <aside class="theme-dock" aria-label="اختيار ألوان المسابقة"><span class="theme-dock-label">الثيم</span><div class="theme-dock-options"><button type="button" class="theme-choice theme-green" data-theme-choice="green" aria-label="الثيم الأخضر" aria-pressed="true" title="الأخضر"></button><button type="button" class="theme-choice theme-blue" data-theme-choice="blue" aria-label="الثيم الأزرق" aria-pressed="false" title="الأزرق"></button><button type="button" class="theme-choice theme-red" data-theme-choice="red" aria-label="الثيم الأحمر" aria-pressed="false" title="الأحمر"></button><button type="button" class="theme-choice theme-yellow" data-theme-choice="yellow" aria-label="الثيم الأصفر" aria-pressed="false" title="الأصفر"></button></div></aside><div class="overlay" id="questionOverlay"><div class="modal"><div class="modal-head"><h2>سؤال المسابقة</h2><button class="close" data-close="questionOverlay">×</button></div><div class="q-value" id="qValue"></div><div class="duel-clock" id="duelClock"></div><div class="event-banner" id="eventBanner"></div><button class="gold" id="resumeTimerBtn" style="display:none;margin:10px 0">▶ استئناف المؤقت</button><div class="timer-wrap" id="timerWrap"><div class="timer-meta"><span>الوقت المتبقي</span><strong id="timerText">30</strong></div><div class="timer-track"><span id="timerBar"></span></div></div><div class="question" id="qText"></div><div class="answer" id="qAnswer"></div><div class="actions"><button class="secondary" id="showAnswer">إظهار الإجابة للمُقدّم</button><button class="primary" id="correctBtn">✓ إجابة صحيحة</button><button class="secondary" id="wrongBtn">✕ إجابة غير صحيحة</button><button class="gold" id="skipQuestionBtn" type="button">↷ تخطي السؤال (الهوست)</button></div><p class="hint">المُقدّم يراجع الإجابة الصحيحة بعد سماع إجابة الفريق. الإجابة الصحيحة تمنح الفريق نقاط السؤال. الإجابة الخاطئة أو انتهاء الوقت يخصم قيمة السؤال من رصيد الفريق الحالي (وتتضاعف العقوبة عند تفعيل دبل النقاط)، ثم ينتقل الدور للفريق المنافس. التخطي بقرار الهوست لا يخصم نقاطًا.</p></div></div>
 <div class="overlay" id="hostOverlay"><div class="modal"><div class="modal-head"><h2>إعدادات المسابقة</h2><button class="close" data-close="hostOverlay">×</button></div><div class="host-intro"><div><span class="host-kicker">مركز التحكم • مؤسسة إحياء</span><h3>إعدادات الجولة</h3><p>تحكم في أسماء الفريقين والثيم والمؤثرات ونمط المواجهة.</p></div><div class="host-intro-mark">⚙</div></div><div class="formrow"><div class="field"><label>اسم الفريق الأحمر</label><input id="editRed" value="الفريق الأحمر"></div><div class="field"><label>اسم الفريق الأزرق</label><input id="editBlue" value="الفريق الأزرق"></div></div><div class="host-settings-grid"><div class="field theme-control"><label for="themeSelect">ثيم المسابقة</label><select id="themeSelect"><option value="green">الأخضر التراثي</option><option value="blue">الأزرق الملكي</option><option value="red">الأحمر العنابي</option><option value="yellow">الذهبي المشرق</option></select></div><div class="field"><label for="modeSelect">نمط اللعب</label><select id="modeSelect"><option value="classic">المسابقة الكلاسيكية</option><option value="duel">مواجهة أوفلاين 1 ضد 1 • 25 سؤالًا</option></select></div><div class="field"><label>المؤثرات الصوتية</label><label class="sound-toggle"><input id="soundToggle" type="checkbox"> مؤثرات قصيرة فقط — بدون موسيقى</label></div><div class="field"><label>الأحداث العشوائية</label><label class="sound-toggle"><input id="eventsToggle" type="checkbox"> تفعيل أحداث المفاجأة</label></div><div class="field"><label>وقت كل سؤال في المواجهة</label><div class="sound-toggle">⏱️ 50 ثانية لكل فريق في كل سؤال — 25 سؤالًا إجمالًا</div></div></div><div class="actions"><button class="secondary" id="testDuelBtn">🧪 تجربة 1 ضد 1 بدون نقاط</button><button class="secondary" id="backToStartBtn">⌂ قائمة البداية</button><button class="primary" id="saveSettings">حفظ الإعدادات</button><button class="gold" id="newGame">بدء مسابقة جديدة</button></div><p class="hint">تُحفظ إعدادات المسابقة على هذا الجهاز. الأسئلة الموجودة في لوحة اللعب تبقى كما هي.</p></div></div><div class="draw-stage" id="drawStage"><div class="draw-card"><div class="draw-emblem" id="drawEmblem">؟</div><h2 class="draw-title">قرعة البداية</h2><p class="draw-sub" id="drawSub">يتم اختيار الفريق الذي سيبدأ المسابقة...</p><div class="draw-result" id="drawResult">استعدوا!</div><div class="draw-track" id="drawTrack"><span></span></div><button class="primary draw-close" id="drawClose" style="display:none">متابعة</button></div></div><div class="power-reveal" id="powerReveal" aria-live="assertive"><div class="power-reveal-backdrop"></div><div class="power-reveal-card"><div class="power-reveal-orbit"></div><div class="power-reveal-icon" id="powerRevealIcon">✦</div><div class="power-reveal-kicker">POWER UP ACTIVATED</div><h2 id="powerRevealTitle">تم تفعيل المساعدة</h2><p id="powerRevealTeam"></p><div class="power-reveal-line"></div></div></div><div class="toast" id="toast"></div><div class="winner-overlay" id="winnerOverlay" role="dialog" aria-modal="true" aria-labelledby="winnerTitle"><div class="winner-rays"></div><div class="winner-confetti" id="winnerConfetti"></div><div class="winner-card" id="winnerCard"><div class="winner-crown">👑</div><div class="winner-kicker">مؤسسة إحياء • جيل على خطى السابقين</div><h2 class="winner-title" id="winnerTitle">بطل المسابقة</h2><div class="winner-name" id="winnerName"></div><div class="winner-score" id="winnerScore"></div><p class="winner-sub" id="winnerSub">أداء رائع.. تستحقون التتويج!</p><div class="winner-actions"><button class="primary" id="winnerClose">عرض النتيجة</button><button class="gold" id="winnerNewGame">🏆 مسابقة جديدة</button></div></div></div>
 <script>
-const ORIGINAL_DEFAULT=[{name:"أسئلة المسابقة",questions:[
-{v:100,q:"ما السورة التي تعدل ثلث القرآن؟",a:"سورة الإخلاص",time:60},
-{v:200,q:"في ماذا تعدل سورة الإخلاص ثلث القرآن؟",a:"في الجزاء والأجر",time:60},
-{v:300,q:"ما الموضوع الذي تتحدث عنه سورة الإخلاص؟",a:"التوحيد والإخلاص",time:60},
-{v:400,q:"ما السورة التي كان الرجل يرددها في قيام الليل ويكتفي بها؟",a:"سورة الإخلاص",time:60},
-{v:500,q:"في أي جانب تعدل سورة الإخلاص ثلث القرآن؟",a:"في الجزاء والأجر، وليس في عدد الصفحات",time:60},
-{v:100,q:"من الصحابي الذي سمعه النبي ﷺ يقول: «لا حول ولا قوة إلا بالله»؟",a:"أبو موسى الأشعري",time:60},
-{v:200,q:"ماذا نقول عند نزول المصيبة؟",a:"إنا لله وإنا إليه راجعون",time:60},
-{v:300,q:"بماذا وُصفت كلمة «لا حول ولا قوة إلا بالله»؟",a:"كنز من كنوز الجنة ومن الباقيات الصالحات",time:60},
-{v:400,q:"ما الصيغة الصحيحة الكاملة لذكر الحوقلة؟",a:"لا حول ولا قوة إلا بالله",time:60},
-{v:500,q:"ما معنى كلمة «الحَوْل» في قولنا «لا حول ولا قوة إلا بالله»؟",a:"التحوّل من حال إلى حال",time:60},
-{v:100,q:"إلى كم قسم ينقسم القرآن الكريم؟",a:"ثلاثة أقسام",time:60},
-{v:200,q:"ما الموضوع الذي يتحدث عنه أحد أقسام القرآن إلى جانب الأمر والنهي؟",a:"الثواب والعقاب",time:60},
-{v:300,q:"ما الذكر الذي يكمل الباقيات الصالحات: الله أكبر، ولا إله إلا الله، وسبحان الله، ولا حول ولا قوة إلا بالله؟",a:"الحمد لله",time:60},
-{v:400,q:"كيف فسّر ابن عباس رضي الله عنهما قول «لا حول ولا قوة إلا بالله»؟",a:"لا قدرة على الطاعة ولا ترك المعصية إلا بالله",time:60},
-{v:500,q:"على ماذا تدل كلمة «لا حول ولا قوة إلا بالله»؟",a:"الاستسلام وتفويض الأمر إلى الله",time:60}
-]}];
-const CLASSIC_QUESTIONS=ORIGINAL_DEFAULT[0].questions;
-const DEFAULT=[
- {name:"سورة الإخلاص والتوحيد",questions:[CLASSIC_QUESTIONS[0],CLASSIC_QUESTIONS[1],CLASSIC_QUESTIONS[2],CLASSIC_QUESTIONS[3],CLASSIC_QUESTIONS[4]]},
- {name:"الأذكار ومعانيها",questions:[CLASSIC_QUESTIONS[5],CLASSIC_QUESTIONS[6],CLASSIC_QUESTIONS[7],CLASSIC_QUESTIONS[8],CLASSIC_QUESTIONS[9]]},
- {name:"القرآن ومعلومات إسلامية",questions:[CLASSIC_QUESTIONS[10],CLASSIC_QUESTIONS[11],CLASSIC_QUESTIONS[12],CLASSIC_QUESTIONS[13],CLASSIC_QUESTIONS[14]]}
+const ORIGINAL_DEFAULT=[
+ {name:"التوحيد والعقيدة",questions:[
+  {v:100,q:"ما نص الحديث الذي يحذر من الحلف بغير الله؟",a:"من حلف بغير الله فقد كفر أو أشرك.",time:30},
+  {v:200,q:"لماذا نُهي المسلم عن الحلف بغير الله؟",a:"لأن الحلف يتضمن تعظيم المحلوف به، والحلف بغير الله من الشرك.",time:30},
+  {v:300,q:"هل يجوز الحلف بالمخلوقات مثل النبي أو الكعبة؟",a:"لا يجوز الحلف بمخلوق؛ وإنما يكون الحلف بالله أو بأسمائه أو صفاته.",time:30},
+  {v:400,q:"ما حكم الحلف بغير الله إذا لم يقصد الحالف تأليه المخلوق أو مساواته بالله؟",a:"هو من الشرك الأصغر، ولا يخرج من ملة الإسلام بمجرده.",time:30},
+  {v:500,q:"بمن يكون الحلف المشروع؟",a:"بالله تعالى، أو بأسمائه، أو بصفاته.",time:30},
+  {v:100,q:"متى يكون الحلف بغير الله شركًا أكبر؟",a:"إذا اعتقد الحالف أن المحلوف به يستحق العبادة أو شيئًا من خصائص الله، أو صرف له تعظيمًا تعبديًا.",time:30},
+  {v:200,q:"أيهما أعظم ذنبًا: الشرك الأكبر أم الشرك الأصغر؟",a:"الشرك الأكبر أعظم، والشرك الأصغر دونه وهو من أعظم الذنوب.",time:30},
+  {v:300,q:"ما العبارة التي ورد التحذير منها لأنها تسوّي في اللفظ بين مشيئة الله ومشيئة المخلوق؟",a:"ما شاء الله وشئت؛ والصواب: ما شاء الله ثم شئت.",time:30},
+  {v:400,q:"ماذا يسمى الشرك الذي يكون في هيئة العمل، مثل الرياء؟",a:"الشرك الأصغر.",time:30}
+ ]},
+ {name:"القرآن الكريم",questions:[
+  {v:100,q:"ما السورة التي ورد أنها تعدل ثلث القرآن؟",a:"سورة الإخلاص.",time:30},
+  {v:200,q:"في أي جانب تعدل سورة الإخلاص ثلث القرآن؟",a:"في الأجر والفضل، كما ورد في الحديث.",time:30},
+  {v:300,q:"ما الموضوع الأعظم الذي تتناوله سورة الإخلاص؟",a:"توحيد الله تعالى وإخلاص العبادة له وبيان صفاته.",time:30},
+  {v:400,q:"أحد أقسام موضوعات القرآن يتناول الأمر والنهي، ويتناول كذلك ماذا؟",a:"الثواب والعقاب.",time:30}
+ ]},
+ {name:"الأذكار والأدعية",questions:[
+  {v:100,q:"ماذا نقول عند نزول المصيبة؟",a:"إنا لله وإنا إليه راجعون.",time:30},
+  {v:200,q:"ما معنى كلمة الحَوْل في قولنا: لا حول ولا قوة إلا بالله؟",a:"التحول من حال إلى حال، ولا يكون ذلك إلا بعون الله وتوفيقه.",time:30},
+  {v:300,q:"ما الذكر الذي وُصف بأنه كنز من كنوز الجنة؟",a:"لا حول ولا قوة إلا بالله.",time:30},
+  {v:400,q:"ما الذكر الذي يكمل الباقيات الصالحات المذكورة في السؤال؟",a:"الحمد لله.",time:30}
+ ]},
+ {name:"الحديث والسيرة النبوية",questions:[
+  {v:100,q:"من الصحابي الذي أنكر على رجل حلف بالكعبة؟",a:"عبد الله بن عمر رضي الله عنهما.",time:30},
+  {v:200,q:"من الصحابي الذي سمعه النبي ﷺ يقول: لا حول ولا قوة إلا بالله؟",a:"أبو موسى الأشعري رضي الله عنه.",time:30}
+ ]}
 ];
+const CLASSIC_QUESTIONS=ORIGINAL_DEFAULT.flatMap(c=>c.questions);
+const DEFAULT=ORIGINAL_DEFAULT;
 let state={categories:DEFAULT.map(c=>({...c,questions:c.questions.map(x=>({...x,used:false}))})),names:["الفريق الأحمر","الفريق الأزرق"],scores:[0,0],turn:0,current:null,theme:"emerald",mode:"classic",duel:{active:false,questions:[],index:0,correct:[0,0]},sound:true,events:true,duelTotalMinutes:7,lifelines:[{supervisor:false,double:false,block:false},{supervisor:false,double:false,block:false}],pending:[{supervisor:false,double:false,block:false},{supervisor:false,double:false,block:false}]};
 const $=id=>document.getElementById(id);
 
@@ -880,7 +888,7 @@ function load(){
   }))
  }));
  const replacementQuestions=DEFAULT.flatMap(c=>c.questions);
- const replacementAlreadyInstalled=state.categories.length===3&&state.categories[0].name==="سورة الإخلاص والتوحيد"&&state.categories[1].name==="الأذكار ومعانيها"&&state.categories[2].name==="القرآن ومعلومات إسلامية"&&state.categories.every(c=>c.questions.length===5)&&state.categories[0].questions[0]?.q===replacementQuestions[0].q;
+ const replacementAlreadyInstalled=state.categories.length===4&&state.categories.map(c=>c.name).join("|")===DEFAULT.map(c=>c.name).join("|")&&state.categories.every((c,i)=>c.questions.length===DEFAULT[i].questions.length)&&state.categories[0].questions[0]?.q===replacementQuestions[0].q;
  if(!replacementAlreadyInstalled){
   state.categories=DEFAULT.map(c=>({...c,questions:c.questions.map(q=>({...q,used:false}))}));
   save();
@@ -1053,6 +1061,10 @@ function loadQuestionLibrary(){
     q:String(q.q||""),a:String(q.a||""),time:Math.max(5,Math.min(300,Math.round(Number(q.time)||30)))
    })).filter(q=>q.q.trim()&&q.a.trim()).sort((a,b)=>a.v-b.v):[]
   })):[]; 
+  if(questionLibrary.length===0){
+   questionLibrary=DEFAULT.map((g,i)=>({id:"ihyaa-default-"+i,name:g.name,questions:g.questions.map((q,j)=>({id:"ihyaa-default-"+i+"-"+j,v:q.v,q:q.q,a:q.a,time:q.time||30}))}));
+   saveQuestionLibrary();
+  }
  }catch(e){console.warn("Question library data is invalid; starting empty.",e);questionLibrary=[]}
 }
 function saveQuestionLibrary(){
