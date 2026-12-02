@@ -731,6 +731,24 @@ body[data-turn="blue"] .scoreboard > .team.blue{
   box-shadow:inset 0 0 0 1px var(--team),0 0 0 1px var(--team-glow),0 14px 38px var(--team-glow);
   transform:translateY(-2px);
 }
+
+/* Keep the live team scores visible while scrolling */
+.scoreboard{
+ position:sticky;
+ top:0;
+ z-index:120;
+ padding:10px 0;
+ margin-top:0;
+ background:linear-gradient(180deg,var(--paper) 82%,transparent);
+ isolation:isolate;
+}
+.scoreboard .team,.scoreboard .turn{
+ box-shadow:0 12px 30px #153c2d20;
+}
+@media(max-width:720px){
+ .scoreboard{top:0;padding:8px 0;gap:8px}
+ .scoreboard .team{min-width:0}
+}
 </style>
 </head>
 <body>
