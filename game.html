@@ -888,7 +888,7 @@ function load(){
   }))
  }));
  const replacementQuestions=DEFAULT.flatMap(c=>c.questions);
- const replacementAlreadyInstalled=state.categories.length===DEFAULT.length&&state.categories.map(c=>c.name).join("|")===DEFAULT.map(c=>c.name).join("|")&&state.categories.every((c,i)=>c.questions.length===DEFAULT[i].questions.length)&&state.categories[0].questions[0]?.q===replacementQuestions[0].q;
+ const replacementAlreadyInstalled=state.categories.length===DEFAULT.length&&state.categories.every((c,i)=>c.name===DEFAULT[i].name&&c.questions.length===DEFAULT[i].questions.length&&c.questions.every((q,qi)=>q.q===DEFAULT[i].questions[qi].q&&q.a===DEFAULT[i].questions[qi].a&&q.v===DEFAULT[i].questions[qi].v));
  if(!replacementAlreadyInstalled){
   state.categories=DEFAULT.map(c=>({...c,questions:c.questions.map(q=>({...q,used:false}))}));
   save();
