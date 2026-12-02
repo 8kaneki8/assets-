@@ -337,6 +337,28 @@ body.fx-wrong:after{background:radial-gradient(circle,#d94d5c35,transparent 65%)
 .winner-overlay.winner-red .winner-rays{background:repeating-conic-gradient(from 0deg at 50% 50%,#f28b9515 0deg 8deg,transparent 8deg 16deg)}
 .winner-overlay.winner-blue .winner-rays{background:repeating-conic-gradient(from 0deg at 50% 50%,#8bc8ff18 0deg 8deg,transparent 8deg 16deg)}
 .winner-overlay.winner-tie{background:radial-gradient(circle at 50% 34%,#80632b 0%,#382b16 58%,#120e08 100%)}
+
+/* CINEMATIC WINNER REVEAL */
+.winner-card{overflow:hidden;isolation:isolate}
+.winner-card:before{content:"";position:absolute;inset:-70% -35%;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 42%,#fff9d966 49%,#fff0 56%);transform:translateX(-85%) rotate(12deg);animation:winnerShine 1.7s .65s ease-out both}
+.winner-card:after{content:"";position:absolute;inset:9px;border:1px solid #c6a45b55;border-radius:23px;pointer-events:none}
+.winner-crown{position:relative;display:block;width:max-content;margin:0 auto 8px;animation:crownEntrance 1.05s cubic-bezier(.16,1,.3,1) both,crownFloat 2.6s 1.05s ease-in-out infinite}
+.winner-crown:after{content:"";position:absolute;z-index:-1;inset:12% -28%;border-radius:50%;background:radial-gradient(ellipse,#e8c66c70 0%,#e8c66c00 70%);filter:blur(8px);animation:crownHalo 2s ease-in-out infinite}
+.winner-title{animation:winnerTextIn .7s .25s cubic-bezier(.16,1,.3,1) both}
+.winner-name{position:relative;overflow:hidden;animation:winnerNameReveal .95s .48s cubic-bezier(.16,1,.3,1) both}
+.winner-score{animation:winnerTextIn .75s .72s cubic-bezier(.16,1,.3,1) both}
+.winner-sub,.winner-actions{animation:winnerTextIn .7s .9s ease both}
+.winner-overlay.winner-red .winner-card{box-shadow:0 35px 110px #0009,0 0 0 1px #ff8a9655,inset 0 0 0 7px #c94e5d18}
+.winner-overlay.winner-blue .winner-card{box-shadow:0 35px 110px #0009,0 0 0 1px #8bc8ff66,inset 0 0 0 7px #3679b818}
+.winner-overlay.winner-tie .winner-card{box-shadow:0 35px 110px #0009,0 0 0 1px #f5d98c77,inset 0 0 0 7px #c6a45b18}
+@keyframes winnerShine{0%{transform:translateX(-85%) rotate(12deg);opacity:0}18%{opacity:1}100%{transform:translateX(85%) rotate(12deg);opacity:0}}
+@keyframes crownEntrance{0%{opacity:0;transform:translateY(-65px) scale(.35) rotate(-22deg)}65%{opacity:1;transform:translateY(8px) scale(1.18) rotate(7deg)}100%{transform:translateY(0) scale(1) rotate(0)}}
+@keyframes crownHalo{50%{transform:scale(1.35);opacity:.55}}
+@keyframes winnerTextIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes winnerNameReveal{0%{opacity:0;transform:translateY(28px) scale(.82);filter:blur(8px)}65%{opacity:1;transform:translateY(-3px) scale(1.035);filter:blur(0)}100%{transform:none}}
+@media(max-width:520px){.winner-card{padding:25px 17px;border-radius:23px}.winner-card:after{inset:6px;border-radius:17px}.winner-kicker{letter-spacing:2px;font-size:11px}.winner-name{padding:13px 10px}}
+@media(prefers-reduced-motion:reduce){.winner-card:before,.winner-crown:after{animation:none!important}.winner-title,.winner-name,.winner-score,.winner-sub,.winner-actions{animation:none!important}}
+
 .lifelines{position:relative;overflow:hidden;isolation:isolate}
 .lifelines:after{content:"استخدم المساعدة قبل إظهار الإجابة";display:block;width:max-content;max-width:100%;margin:12px auto 0;padding:6px 13px;border-radius:99px;background:#fff8e6;border:1px solid #e4ce91;color:#85652b;font-size:12px;font-weight:900;animation:helpHint 2.4s ease-in-out infinite}
 .lifelines.life-activated{animation:helpPanel 1s ease}
@@ -931,7 +953,7 @@ function load(){
  state.lifelines=cleanFlags(state.lifelines);state.pending=cleanFlags(state.pending);
  applyTheme();
 }
-function showWinner(){const a=state.scores[0],b=state.scores[1],tie=a===b,winnerIndex=tie?-1:(a>b?0:1),winner=tie?"تعادل الأبطال":state.names[winnerIndex],overlay=$("winnerOverlay");$("winnerName").textContent=winner;$("winnerScore").textContent="النتيجة النهائية: "+state.names[0]+" "+a+" — "+b+" "+state.names[1]+" • "+(tie?"تعادل":"فارق "+Math.abs(a-b)+" نقطة");$("winnerTitle").textContent=tie?"مباراة متكافئة!":"🏆 البطل المتوّج";$("winnerSub").textContent=tie?"منافسة قوية.. كلا الفريقين يستحق التقدير!":"أداء رائع.. تستحقون التتويج!";$("winnerCard").classList.toggle("winner-tie",tie);overlay.classList.remove("winner-red","winner-blue","winner-tie");overlay.classList.add(tie?"winner-tie":(winnerIndex===0?"winner-red":"winner-blue"));const palette=tie?["#f5d98c","#fff0c2","#d8a94f","#ffffff"]:winnerIndex===0?["#c94e5d","#f3a0a6","#f5d98c","#ffffff"]:["#3679b8","#9bd2ff","#f5d98c","#ffffff"];const confetti=$("winnerConfetti");confetti.innerHTML="";for(let i=0;i<100;i++){const bit=document.createElement("i");bit.style.setProperty("--x",Math.random()*100+"%");bit.style.setProperty("--c",palette[i%palette.length]);bit.style.setProperty("--r",Math.random()*180+"deg");bit.style.setProperty("--d",3.5+Math.random()*4+"s");bit.style.setProperty("--delay",-Math.random()*7+"s");confetti.append(bit)}overlay.classList.add("show");try{playResultSound(true)}catch(e){}}
+function showWinner(){const a=state.scores[0],b=state.scores[1],tie=a===b,winnerIndex=tie?-1:(a>b?0:1),winner=tie?"تعادل الأبطال":state.names[winnerIndex],overlay=$("winnerOverlay");$("winnerName").textContent=winner;$("winnerScore").textContent="النتيجة النهائية: "+state.names[0]+" "+a+" — "+b+" "+state.names[1]+" • "+(tie?"تعادل":"فارق "+Math.abs(a-b)+" نقطة");$("winnerTitle").textContent=tie?"مباراة متكافئة!":"🏆 البطل المتوّج";$("winnerSub").textContent=tie?"منافسة قوية.. كلا الفريقين يستحق التقدير!":"أداء رائع.. تستحقون التتويج!";$("winnerCard").classList.toggle("winner-tie",tie);overlay.classList.remove("winner-red","winner-blue","winner-tie");overlay.classList.add(tie?"winner-tie":(winnerIndex===0?"winner-red":"winner-blue"));const palette=tie?["#f5d98c","#fff0c2","#d8a94f","#ffffff"]:winnerIndex===0?["#c94e5d","#f3a0a6","#f5d98c","#ffffff"]:["#3679b8","#9bd2ff","#f5d98c","#ffffff"];const confetti=$("winnerConfetti");confetti.innerHTML="";for(let i=0;i<150;i++){const bit=document.createElement("i");bit.style.setProperty("--x",Math.random()*100+"%");bit.style.setProperty("--c",palette[i%palette.length]);bit.style.setProperty("--r",Math.random()*180+"deg");bit.style.setProperty("--d",3.5+Math.random()*4+"s");bit.style.setProperty("--delay",-Math.random()*7+"s");confetti.append(bit)}overlay.classList.add("show");try{playResultSound(true)}catch(e){}}
 $("winnerClose").onclick=()=> $("winnerOverlay").classList.remove("show");$("winnerNewGame").onclick=()=>{if(confirm("بدء مسابقة جديدة وتصفير النتائج؟")){$("winnerOverlay").classList.remove("show");recordAction();state.scores=[0,0];state.turn=0;state.winnerShown=false;state.lifelines=[{supervisor:false,double:false,block:false},{supervisor:false,double:false,block:false}];state.pending=[{supervisor:false,double:false,block:false},{supervisor:false,double:false,block:false}];state.categories.forEach(c=>c.questions.forEach(q=>q.used=false));render();toast("المسابقة الجديدة جاهزة!")}};
 function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2300)}
 function quickAdjustPoints(team,sign){
